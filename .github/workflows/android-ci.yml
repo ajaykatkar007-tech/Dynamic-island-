@@ -37,7 +37,7 @@ jobs:
           packages: platform-tools
 
       - name: Install Android 36.1 SDK platform
-        run: sdkmanager --install "platforms;android-36-ext1" "platform-tools"
+        run: sdkmanager --install "platforms;android-36.1" "platform-tools"
 
       # app/build.gradle.kts points debugConfig at this local file.
       # Generate a CI-only debug keystore; do not commit it.
