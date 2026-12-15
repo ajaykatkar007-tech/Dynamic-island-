@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Dynamic Pill</string>
+    <string name="notification_listener_label">Dynamic Pill Listener</string>
+    <string name="fgs_channel_name">Dynamic Pill Overlay</string>
+    <string name="fgs_channel_description">Keeps the floating Dynamic Pill overlay active above other apps.</string>
+    <string name="fgs_notification_title">Dynamic Pill Active</string>
+    <string name="fgs_notification_text">Tap to open settings and customize modules.</string>
+    <string name="fgs_action_stop">Pause Island</string>
+    <string name="nav_dashboard">Island</string>
+    <string name="nav_modules">Modules</string>
+    <string name="nav_customize">Customize</string>
+    <string name="island_status_active">Overlay Active</string>
+    <string name="island_status_standby">Preview Mode</string>
+    <string name="permission_overlay_title">Display Over Other Apps</string>
+    <string name="permission_overlay_desc">Required to render the floating pill above apps and home screen.</string>
+    <string name="permission_listener_title">Notification &amp; Media Access</string>
+    <string name="permission_listener_desc">Reads live notifications and active music sessions locally on device.</string>
+    <string name="permission_post_notif_title">Foreground Service Alert</string>
+    <string name="permission_post_notif_desc">Keeps the background overlay service reliable on Android 13+.</string>
+    <string name="permission_bluetooth_title">Bluetooth Device Names</string>
+    <string name="permission_bluetooth_desc">Displays connected headphones and audio accessory names.</string>
+    <string name="permission_phone_title">Phone Call Status</string>
+    <string name="permission_phone_desc">Shows incoming ring and live call duration inside the island.</string>
+    <string name="cd_hero_banner">Dynamic Pill atmospheric obsidian header artwork</string>
+    <string name="cd_island_pill">Dynamic Pill interactive status bar</string>
+    <string name="cd_play_pause">Toggle playback</string>
+    <string name="cd_previous_track">Previous track</string>
+    <string name="cd_next_track">Next track</string>
+    <string name="cd_collapse_island">Collapse island</string>
+</resources>
