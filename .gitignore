@@ -16,4 +16,7 @@
 local.properties
 .env
 debug.keystore
+# Signing credentials
+*.jks
+*.keystore
 .android-preview/

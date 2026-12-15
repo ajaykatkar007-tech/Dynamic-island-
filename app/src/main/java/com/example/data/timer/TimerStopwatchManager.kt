@@ -4,6 +4,7 @@ import com.example.domain.engine.IslandEventOrchestrator
 import com.example.domain.model.EventSlot
 import com.example.domain.model.IslandEvent
 import com.example.domain.model.TimerMode
+import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -24,10 +25,11 @@ data class TimerUiState(
 
 class TimerStopwatchManager(
     private val scope: CoroutineScope,
-    private val orchestrator: IslandEventOrchestrator
+    private val orchestrator: IslandEventOrchestrator,
+    private val elapsedRealtime: () -> Long = { SystemClock.elapsedRealtime() }
 ) {
     private var tickJob: Job? = null
-    private var lastTickWallMs: Long = 0L
+    private var lastTickElapsedMs: Long = 0L
 
     private val _state = MutableStateFlow(TimerUiState())
     val state: StateFlow<TimerUiState> = _state.asStateFlow()
@@ -88,13 +90,13 @@ class TimerStopwatchManager(
 
     private fun startLoop() {
         tickJob?.cancel()
-        lastTickWallMs = System.currentTimeMillis()
+        lastTickElapsedMs = elapsedRealtime()
         tickJob = scope.launch {
             while (_state.value.isActive && _state.value.isRunning) {
                 delay(250L)
-                val now = System.currentTimeMillis()
-                val delta = (now - lastTickWallMs).coerceAtLeast(0L)
-                lastTickWallMs = now
+                val now = elapsedRealtime()
+                val delta = (now - lastTickElapsedMs).coerceAtLeast(0L)
+                lastTickElapsedMs = now
 
                 val cur = _state.value
                 if (cur.mode == TimerMode.COUNTDOWN) {

@@ -1,7 +1,6 @@
 package com.example.services
 
 import android.app.Notification
-import android.app.PendingIntent
 import android.content.pm.PackageManager
 import android.provider.Telephony
 import android.service.notification.NotificationListenerService
@@ -14,11 +13,10 @@ import com.example.domain.model.NotificationPrivacyMode
 import com.example.utils.BitmapUtils
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.util.concurrent.ConcurrentHashMap
 
 class IslandNotificationListenerService : NotificationListenerService() {
 
-    private val pendingIntents = ConcurrentHashMap<String, PendingIntent>()
+    private val pendingIntents = NotificationPendingIntentStore()
     private var settingsJob: kotlinx.coroutines.Job? = null
     @Volatile
     private var latestSettings = IslandSettings()
@@ -74,6 +72,8 @@ class IslandNotificationListenerService : NotificationListenerService() {
             return
         }
 
+        pendingIntents.update(sbn.key, notif.contentIntent)
+
         val extras = notif.extras ?: return
         val rawTitle = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim().orEmpty()
         val rawText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
@@ -103,8 +103,6 @@ class IslandNotificationListenerService : NotificationListenerService() {
             val drawable = packageManager.getApplicationIcon(sbn.packageName)
             BitmapUtils.drawableToSafeBitmap(drawable, 72)
         }.getOrNull()
-
-        notif.contentIntent?.let { pendingIntents[sbn.key] = it }
 
         app.orchestrator.postEvent(
             IslandEvent.NotificationAlert(
