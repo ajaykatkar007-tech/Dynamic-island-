@@ -104,6 +104,7 @@ class IslandNotificationListenerService : NotificationListenerService() {
             BitmapUtils.drawableToSafeBitmap(drawable, 72)
         }.getOrNull()
 
+        pendingIntents.remove(sbn.key)
         notif.contentIntent?.let { pendingIntents[sbn.key] = it }
 
         app.orchestrator.postEvent(
