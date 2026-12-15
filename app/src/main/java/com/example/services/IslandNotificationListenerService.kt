@@ -72,6 +72,8 @@ class IslandNotificationListenerService : NotificationListenerService() {
             return
         }
 
+        pendingIntents.update(sbn.key, notif.contentIntent)
+
         val extras = notif.extras ?: return
         val rawTitle = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim().orEmpty()
         val rawText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
@@ -101,8 +103,6 @@ class IslandNotificationListenerService : NotificationListenerService() {
             val drawable = packageManager.getApplicationIcon(sbn.packageName)
             BitmapUtils.drawableToSafeBitmap(drawable, 72)
         }.getOrNull()
-
-        pendingIntents.update(sbn.key, notif.contentIntent)
 
         app.orchestrator.postEvent(
             IslandEvent.NotificationAlert(
