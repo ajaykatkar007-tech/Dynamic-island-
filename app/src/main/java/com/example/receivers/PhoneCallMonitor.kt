@@ -62,12 +62,14 @@ class PhoneCallMonitor(
                         val previousCallStatus = currentCallStatus
                         currentCallStatus = CallStatus.ACTIVE
                         callStartTimeMs = System.currentTimeMillis()
-                        if (lastCallerName == "Incoming Call" && incomingNumber != null) {
-                            lastCallerName = incomingNumber
-                            lastNumber = incomingNumber
-                        } else if (previousCallStatus == null) {
-                            lastCallerName = incomingNumber ?: "Active Call"
-                        }
+                        val identity = resolveActiveCallIdentity(
+                            previousStatus = previousCallStatus,
+                            lastCallerName = lastCallerName,
+                            lastNumber = lastNumber,
+                            incomingNumber = incomingNumber
+                        )
+                        lastCallerName = identity.first
+                        lastNumber = identity.second
                         startCallDurationTicker()
                     }
                 }
@@ -129,5 +131,23 @@ class PhoneCallMonitor(
                 delay(1_000L)
             }
         }
+    }
+}
+
+
+internal fun resolveActiveCallIdentity(
+    previousStatus: CallStatus?,
+    lastCallerName: String,
+    lastNumber: String,
+    incomingNumber: String?
+): Pair<String, String> {
+    return when {
+        lastCallerName == "Incoming Call" && incomingNumber != null ->
+            incomingNumber to incomingNumber
+        previousStatus == null -> {
+            val caller = incomingNumber ?: "Active Call"
+            caller to (incomingNumber ?: "")
+        }
+        else -> lastCallerName to lastNumber
     }
 }
