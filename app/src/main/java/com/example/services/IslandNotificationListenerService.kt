@@ -14,11 +14,10 @@ import com.example.domain.model.NotificationPrivacyMode
 import com.example.utils.BitmapUtils
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.util.concurrent.ConcurrentHashMap
 
 class IslandNotificationListenerService : NotificationListenerService() {
 
-    private val pendingIntents = ConcurrentHashMap<String, PendingIntent>()
+    private val pendingIntents = NotificationPendingIntentStore()
     private var settingsJob: kotlinx.coroutines.Job? = null
     @Volatile
     private var latestSettings = IslandSettings()
