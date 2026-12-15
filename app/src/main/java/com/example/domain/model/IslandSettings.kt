@@ -28,7 +28,7 @@ data class IslandSettings(
     val hapticFeedbackEnabled: Boolean = true,
     val islandTheme: IslandThemeMode = IslandThemeMode.AMOLED_BLACK,
     val appTheme: AppThemeMode = AppThemeMode.DARK,
-    val privacyMode: NotificationPrivacyMode = NotificationPrivacyMode.FULL_CONTENT,
+    val privacyMode: NotificationPrivacyMode = NotificationPrivacyMode.SENDER_ONLY,
     val filterAllNotifications: Boolean = false,
     val allowedPackages: Set<String> = DEFAULT_ALLOWED_PACKAGES,
     val batteryModuleEnabled: Boolean = true,
