@@ -20,16 +20,26 @@ class TimerStopwatchManagerTest {
             elapsedRealtime = { monotonicTimeMs }
         )
 
-        manager.startCountdown(500L, "Test")
+        manager.startCountdown(1_000L, "Test")
         runCurrent()
 
         monotonicTimeMs = 250L
         advanceTimeBy(250L)
         runCurrent()
-        assertEquals(250L, manager.state.value.currentMs)
+        assertEquals(750L, manager.state.value.currentMs)
         assertTrue(manager.state.value.isRunning)
 
         monotonicTimeMs = 500L
+        advanceTimeBy(250L)
+        runCurrent()
+        assertEquals(500L, manager.state.value.currentMs)
+
+        monotonicTimeMs = 750L
+        advanceTimeBy(250L)
+        runCurrent()
+        assertEquals(250L, manager.state.value.currentMs)
+
+        monotonicTimeMs = 1_000L
         advanceTimeBy(250L)
         runCurrent()
         assertEquals(0L, manager.state.value.currentMs)
