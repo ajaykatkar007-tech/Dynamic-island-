@@ -59,12 +59,13 @@ class PhoneCallMonitor(
 
                 TelephonyManager.EXTRA_STATE_OFFHOOK -> {
                     if (currentCallStatus != CallStatus.ACTIVE) {
+                        val previousCallStatus = currentCallStatus
                         currentCallStatus = CallStatus.ACTIVE
                         callStartTimeMs = System.currentTimeMillis()
                         if (lastCallerName == "Incoming Call" && incomingNumber != null) {
                             lastCallerName = incomingNumber
                             lastNumber = incomingNumber
-                        } else if (currentCallStatus == null) {
+                        } else if (previousCallStatus == null) {
                             lastCallerName = incomingNumber ?: "Active Call"
                         }
                         startCallDurationTicker()
