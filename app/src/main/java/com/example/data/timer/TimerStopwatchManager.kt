@@ -25,7 +25,8 @@ data class TimerUiState(
 
 class TimerStopwatchManager(
     private val scope: CoroutineScope,
-    private val orchestrator: IslandEventOrchestrator
+    private val orchestrator: IslandEventOrchestrator,
+    private val elapsedRealtime: () -> Long = { SystemClock.elapsedRealtime() }
 ) {
     private var tickJob: Job? = null
     private var lastTickElapsedMs: Long = 0L
@@ -89,11 +90,11 @@ class TimerStopwatchManager(
 
     private fun startLoop() {
         tickJob?.cancel()
-        lastTickElapsedMs = SystemClock.elapsedRealtime()
+        lastTickElapsedMs = elapsedRealtime()
         tickJob = scope.launch {
             while (_state.value.isActive && _state.value.isRunning) {
                 delay(250L)
-                val now = SystemClock.elapsedRealtime()
+                val now = elapsedRealtime()
                 val delta = (now - lastTickElapsedMs).coerceAtLeast(0L)
                 lastTickElapsedMs = now
 
