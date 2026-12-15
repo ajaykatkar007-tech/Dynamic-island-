@@ -89,13 +89,13 @@ class TimerStopwatchManager(
 
     private fun startLoop() {
         tickJob?.cancel()
-        lastTickWallMs = SystemClock.elapsedRealtime()
+        lastTickElapsedMs = SystemClock.elapsedRealtime()
         tickJob = scope.launch {
             while (_state.value.isActive && _state.value.isRunning) {
                 delay(250L)
-                val now = System.currentTimeMillis()
-                val delta = (now - lastTickWallMs).coerceAtLeast(0L)
-                lastTickWallMs = now
+                val now = SystemClock.elapsedRealtime()
+                val delta = (now - lastTickElapsedMs).coerceAtLeast(0L)
+                lastTickElapsedMs = now
 
                 val cur = _state.value
                 if (cur.mode == TimerMode.COUNTDOWN) {
