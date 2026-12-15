@@ -60,9 +60,7 @@ class SettingsRepository(private val context: Context) {
             appTheme = prefs[Keys.APP_THEME]
                 ?.let { runCatching { AppThemeMode.valueOf(it) }.getOrNull() }
                 ?: AppThemeMode.DARK,
-            privacyMode = prefs[Keys.PRIVACY_MODE]
-                ?.let { runCatching { NotificationPrivacyMode.valueOf(it) }.getOrNull() }
-                ?: NotificationPrivacyMode.SENDER_ONLY,
+            privacyMode = notificationPrivacyModeFromPreference(prefs[Keys.PRIVACY_MODE]),
             filterAllNotifications = prefs[Keys.FILTER_ALL_NOTIFS] ?: false,
             allowedPackages = prefs[Keys.ALLOWED_PACKAGES] ?: IslandSettings.DEFAULT_ALLOWED_PACKAGES,
             batteryModuleEnabled = prefs[Keys.BATTERY_ENABLED] ?: true,
@@ -93,9 +91,7 @@ class SettingsRepository(private val context: Context) {
                 appTheme = prefs[Keys.APP_THEME]
                     ?.let { runCatching { AppThemeMode.valueOf(it) }.getOrNull() }
                     ?: AppThemeMode.DARK,
-                privacyMode = prefs[Keys.PRIVACY_MODE]
-                    ?.let { runCatching { NotificationPrivacyMode.valueOf(it) }.getOrNull() }
-                    ?: NotificationPrivacyMode.SENDER_ONLY,
+                privacyMode = notificationPrivacyModeFromPreference(prefs[Keys.PRIVACY_MODE]),
                 filterAllNotifications = prefs[Keys.FILTER_ALL_NOTIFS] ?: false,
                 allowedPackages = prefs[Keys.ALLOWED_PACKAGES] ?: IslandSettings.DEFAULT_ALLOWED_PACKAGES,
                 batteryModuleEnabled = prefs[Keys.BATTERY_ENABLED] ?: true,
@@ -133,3 +129,8 @@ class SettingsRepository(private val context: Context) {
         }
     }
 }
+
+
+internal fun notificationPrivacyModeFromPreference(value: String?): NotificationPrivacyMode =
+    value?.let { runCatching { NotificationPrivacyMode.valueOf(it) }.getOrNull() }
+        ?: NotificationPrivacyMode.SENDER_ONLY
