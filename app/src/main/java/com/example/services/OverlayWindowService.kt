@@ -13,6 +13,7 @@ import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.WindowManager
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -49,6 +50,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 class OverlayWindowService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
@@ -142,7 +144,7 @@ class OverlayWindowService : Service(), LifecycleOwner, ViewModelStoreOwner, Sav
         }
 
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             windowType,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
@@ -183,9 +185,18 @@ class OverlayWindowService : Service(), LifecycleOwner, ViewModelStoreOwner, Sav
                             onToggleCallMute = { app.handleToggleCallMute() },
                             onToggleCallSpeaker = { app.handleToggleCallSpeaker() }
                         ),
-                        applyOffsets = true
+                        applyOffsets = false,
+                        fitWindowWidth = true
                     )
                 }
+            }
+        }
+        composeView.setOnTouchListener { _, event ->
+            if (event.action == MotionEvent.ACTION_OUTSIDE) {
+                app.orchestrator.setExpanded(false)
+                true
+            } else {
+                false
             }
         }
 
@@ -197,6 +208,20 @@ class OverlayWindowService : Service(), LifecycleOwner, ViewModelStoreOwner, Sav
                 updateWindowTouchFlags(snap.expansionState == IslandExpansionState.EXPANDED)
             }
         }
+        serviceScope.launch {
+            app.settingsRepository.settingsFlow.collect { settings ->
+                updateWindowPosition(settings.horizontalOffsetDp, settings.verticalOffsetDp)
+            }
+        }
+    }
+
+    private fun updateWindowPosition(horizontalOffsetDp: Float, verticalOffsetDp: Float) {
+        val view = overlayView ?: return
+        val params = layoutParams ?: return
+        val density = resources.displayMetrics.density
+        params.x = (horizontalOffsetDp * density).roundToInt()
+        params.y = (verticalOffsetDp * density).roundToInt()
+        runCatching { windowManager.updateViewLayout(view, params) }
     }
 
     private fun updateWindowTouchFlags(isExpanded: Boolean) {
@@ -206,6 +231,7 @@ class OverlayWindowService : Service(), LifecycleOwner, ViewModelStoreOwner, Sav
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
                 WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
         } else {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
