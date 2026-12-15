@@ -72,7 +72,8 @@ fun DynamicIslandHost(
     settings: IslandSettings,
     callbacks: IslandCallbacks,
     modifier: Modifier = Modifier,
-    applyOffsets: Boolean = true
+    applyOffsets: Boolean = true,
+    fitWindowWidth: Boolean = false
 ) {
     val haptic = LocalHapticFeedback.current
     val speed = settings.animationSpeed.coerceIn(0.5f, 2.0f)
@@ -98,7 +99,7 @@ fun DynamicIslandHost(
     )
 
     BoxWithConstraints(
-        modifier = modifier.fillMaxWidth(),
+        modifier = if (fitWindowWidth) modifier else modifier.fillMaxWidth(),
         contentAlignment = Alignment.TopCenter
     ) {
         val maxAvailableWidth = (maxWidth - 24.dp).coerceAtMost(380.dp)
