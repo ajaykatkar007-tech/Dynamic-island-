@@ -77,6 +77,7 @@ class TimerStopwatchManagerTest {
         runCurrent()
         assertEquals(500L, manager.state.value.currentMs)
         assertTrue(manager.state.value.isRunning)
+        manager.stopAndClear()
     }
 
     @Test
@@ -102,5 +103,6 @@ class TimerStopwatchManagerTest {
         advanceTimeBy(250L)
         runCurrent()
         assertEquals(750L, manager.state.value.currentMs)
+        manager.stopAndClear()
     }
 }
