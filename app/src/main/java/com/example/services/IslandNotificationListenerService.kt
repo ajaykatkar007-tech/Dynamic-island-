@@ -1,7 +1,6 @@
 package com.example.services
 
 import android.app.Notification
-import android.app.PendingIntent
 import android.content.pm.PackageManager
 import android.provider.Telephony
 import android.service.notification.NotificationListenerService
