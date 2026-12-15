@@ -62,7 +62,7 @@ class SettingsRepository(private val context: Context) {
                 ?: AppThemeMode.DARK,
             privacyMode = prefs[Keys.PRIVACY_MODE]
                 ?.let { runCatching { NotificationPrivacyMode.valueOf(it) }.getOrNull() }
-                ?: NotificationPrivacyMode.FULL_CONTENT,
+                ?: NotificationPrivacyMode.SENDER_ONLY,
             filterAllNotifications = prefs[Keys.FILTER_ALL_NOTIFS] ?: false,
             allowedPackages = prefs[Keys.ALLOWED_PACKAGES] ?: IslandSettings.DEFAULT_ALLOWED_PACKAGES,
             batteryModuleEnabled = prefs[Keys.BATTERY_ENABLED] ?: true,
@@ -95,7 +95,7 @@ class SettingsRepository(private val context: Context) {
                     ?: AppThemeMode.DARK,
                 privacyMode = prefs[Keys.PRIVACY_MODE]
                     ?.let { runCatching { NotificationPrivacyMode.valueOf(it) }.getOrNull() }
-                    ?: NotificationPrivacyMode.FULL_CONTENT,
+                    ?: NotificationPrivacyMode.SENDER_ONLY,
                 filterAllNotifications = prefs[Keys.FILTER_ALL_NOTIFS] ?: false,
                 allowedPackages = prefs[Keys.ALLOWED_PACKAGES] ?: IslandSettings.DEFAULT_ALLOWED_PACKAGES,
                 batteryModuleEnabled = prefs[Keys.BATTERY_ENABLED] ?: true,
