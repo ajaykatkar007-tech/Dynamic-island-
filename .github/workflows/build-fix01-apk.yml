@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - "build/fix01-debug-apk"
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
